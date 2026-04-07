@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 
 public class SayaMusicTrack {
 
@@ -7,6 +8,9 @@ public class SayaMusicTrack {
     private int playCount;
 
     public SayaMusicTrack(String title) { 
+
+        Debug.Assert(title != null);
+        Debug.Assert(title.Length <= 200);
     
         this.title = title;
         Random random = new Random();
@@ -15,6 +19,11 @@ public class SayaMusicTrack {
     }
 
     public void increasePlayCounting(int count) {
+
+        Debug.Assert(count <= 25000000);
+        Debug.Assert(count !< 0);
+
+
         this.playCount += count;
     }
 
@@ -37,6 +46,9 @@ public class SayaMusicUser {
     private List<SayaMusicTrack> uploadedTrack;
 
     public SayaMusicUser(string username) {
+
+        Debug.Assert(username != null);
+        Debug.Assert(username.Length <= 200);
 
         this.uploadedTrack = new List<SayaMusicTrack>();
         this.Username = username;
